@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>键语星球 · 自检测试</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar" style="display:none">
+      <div class="left"><button class="icon-btn" id="btnBack" title="返回 (Esc)">‹</button></div>
+      <div class="title" id="topTitle">键语星球</div>
+      <div class="right">
+        <div class="coins-pill" id="coinsPill" title="星币">🪙 <span id="coinsVal">0</span></div>
+        <button class="icon-btn" id="btnTheme" title="主题">🌗</button>
+      </div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+  <div class="assistant" id="assistant" style="display:none" title="键键">🤖</div>
+  <div class="speech" id="speech" style="display:none"></div>
+  <div class="overlay" id="modal"><div class="modal" id="modalBody"></div></div>
+  <div class="blur-lock" id="pauseLock">
+    <div style="text-align:center"><div style="font-size:60px">⏸️</div><h2 style="margin:10px 0">已暂停</h2>
+    <button class="btn btn-primary btn-lg" id="btnResume">继续练习 (空格)</button></div>
+  </div>
+  <div class="blur-lock" id="eyeRest">
+    <div class="eye-rest"><div class="eye">👀</div><h2>护眼时间到啦～</h2>
+    <p style="color:var(--text-2)">看看远处，休息 1 分钟，保护小眼睛 🌿</p><div class="eye-timer" id="eyeTimer">60</div></div>
+  </div>
+  <div class="ach-pop" id="achPop">
+    <div class="box"><div class="ico" id="achIco">🏆</div><h2>解锁新成就！</h2>
+    <div class="nm" id="achNm">成就名称</div><p id="achDs" style="color:#fff;opacity:.85"></p>
+    <button class="btn btn-primary" id="achOk" style="margin-top:14px">太棒了</button></div>
+  </div>
+  <div class="lock-screen" id="lockScreen">
+    <div style="font-size:64px">🔒</div><h2>今天练习时间到啦</h2>
+    <p style="color:var(--text-2);max-width:360px">爸爸妈妈设置了每日练习上限，明天再继续吧！</p>
+    <button class="btn btn-ghost" id="lockBack">返回首页</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.__errs = [];
+    window.__log = [];
+    window.onerror = (msg, src, line, col, err) => { window.__errs.push(msg + ' @' + line); };
+    window.addEventListener('unhandledrejection', e => { window.__errs.push('REJECT: ' + (e.reason && e.reason.message || e.reason)); });
+    const log = m => { window.__log.push(m); };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    function click(sel){ const el=document.querySelector(sel); if(!el){ log('NO ELEMENT '+sel); return false; } el.click(); return true; }
+    function fireKey(k){ document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true})); }
+
+    async function run(){
+      try {
+        await sleep(400);
+        log('1) boot: ' + (document.querySelector('#bootStart') ? 'OK' : 'FAIL'));
+        click('#bootStart'); await sleep(500);
+        log('2) profiles: ' + (document.querySelector('#newName') ? 'OK' : 'FAIL'));
+        document.querySelector('#newName').value = '测试娃';
+        click('.grade-opt'); await sleep(100);
+        click('#createBtn'); await sleep(800);
+        log('3) tutorial: ' + (document.querySelector('#tNext') ? 'OK' : 'FAIL'));
+        for (let i=0;i<5;i++){ click('#tNext'); await sleep(300); }
+        await sleep(900);
+        log('4) home: ' + (document.querySelector('.planet-card') ? 'OK' : 'FAIL'));
+        const allNodes = document.querySelectorAll('.level-node');
+        const unlockedNodes = document.querySelectorAll('.level-node:not(.locked)');
+        log('   level nodes total=' + allNodes.length + ' unlocked=' + unlockedNodes.length);
+        const node = unlockedNodes[0];
+        log('5) first level node: ' + (node ? node.dataset.id : 'FAIL'));
+        if (node) node.click();
+        await sleep(700);
+        log('6) play screen: ' + (document.querySelector('#typeArea') ? 'OK' : 'FAIL'));
+        let guard = 0, typed = 0;
+        while (guard++ < 500) {
+          const cur = document.querySelector('#typeArea .ch.cur');
+          if (!cur) break;
+          if (cur.classList.contains('auto') && cur.textContent === ' ') break;
+          fireKey(cur.textContent === ' ' ? ' ' : cur.textContent);
+          typed++; await sleep(4);
+        }
+        await sleep(900);
+        const stars = document.querySelector('.stars-big');
+        log('7) result: ' + (stars ? 'OK stars=' + stars.textContent.replace(/\s/g,'') : 'FAIL') + ' typed=' + typed);
+        click('#rHome'); await sleep(500);
+        log('8) back home: ' + (document.querySelector('.planet-card') ? 'OK' : 'FAIL'));
+        click('#fGames'); await sleep(500);
+        log('9) games hub: ' + (document.querySelector('.game-tile') ? 'OK' : 'FAIL'));
+        const gameIds = ['letter_rain', 'typing_run', 'whack', 'battle'];
+        for (const gid of gameIds) {
+          const tile = document.querySelector(`.game-tile[data-g="${gid}"]`);
+          if (!tile) { log('   game ' + gid + ': NO TILE'); continue; }
+          tile.click(); await sleep(700);
+          const started = gid === 'battle' ? document.querySelector('#bArea') : document.querySelector('#gStage');
+          log('   game ' + gid + ' start: ' + (started ? 'OK' : 'FAIL'));
+          if (gid === 'battle') {
+            fireKey('Enter'); await sleep(300);
+            for (const k of ['t', 'h', 'e', ' ', 'c', 'a', 't']) fireKey(k);
+            await sleep(300);
+            const bb = document.querySelector('#btnBack'); if (bb) bb.click();
+            await sleep(500);
+            log('   game ' + gid + ' quit: ' + (document.querySelector('.games-grid') ? 'OK' : 'FAIL'));
+            continue;
+          }
+          for (const k of ['a', 's', 'd', 'f', 'j', 'k', 'l', ' ']) fireKey(k);
+          await sleep(400);
+          const quit = document.querySelector('#gQuit');
+          if (quit) quit.click();
+          await sleep(500);
+          log('   game ' + gid + ' quit: ' + (document.querySelector('.games-grid') ? 'OK' : 'FAIL'));
+        }
+        click('#btnBack'); await sleep(500);
+        click('#fAch'); await sleep(500);
+        log('10) achievements: ' + (document.querySelector('.ach-grid') ? 'OK' : 'FAIL'));
+        click('#btnBack'); await sleep(500); click('#fStats'); await sleep(600);
+        log('11) stats: ' + (document.querySelector('.bar-chart') ? 'OK' : 'FAIL'));
+        click('#btnBack'); await sleep(500); click('#fSettings'); await sleep(500);
+        log('12) settings: ' + (document.querySelector('#sFont') ? 'OK' : 'FAIL'));
+        click('#btnBack'); await sleep(500); click('#fParent'); await sleep(500);
+        log('13) parent gate: ' + (document.querySelector('#pAns') ? 'OK' : 'FAIL'));
+        const modalHtml = document.querySelector('#modalBody').textContent;
+        const m = modalHtml.match(/(\d+)\s*\+\s*(\d+)/);
+        if (m) { document.querySelector('#pAns').value = (+m[1] + +m[2]); click('#pVerify'); await sleep(600); }
+        log('14) parent panel: ' + (document.querySelector('#pLimit') ? 'OK' : 'FAIL'));
+        click('#pBack'); await sleep(500);
+        click('#fSwitch'); await sleep(500);
+        log('15) switch account: ' + (document.querySelector('#newName') ? 'OK' : 'FAIL'));
+        log('ERRORS: ' + (window.__errs.length ? window.__errs.join(' | ') : 'NONE'));
+        log('=== SELFTEST DONE ===');
+        await fetch('/selftest/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ log: window.__log, errors: window.__errs }) });
+      } catch(e) { log('EXCEPTION: ' + e.message); }
+    }
+    window.addEventListener('DOMContentLoaded', () => setTimeout(run, 200));
+  </script>
+  <script src="/static/js/audio.js"></script>
+  <script src="/static/js/keyboard.js"></script>
+  <script src="/static/js/engine.js"></script>
+  <script src="/static/js/games.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
