@@ -277,7 +277,7 @@ body {
 /* 键盘字母标签：小写 i 用点-less ı + 自定义清晰大圆点，便于与小写 l 区分 */
 .key-label { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
 .key-label.key-i { flex-direction: column; }
-.key-label .i-dot { width: 3.5px; height: 3.5px; border-radius: 50%; background: currentColor; margin-bottom: 1px; }
+.key-label .i-dot { width: 2.4px; height: 2.4px; border-radius: 50%; background: currentColor; margin-bottom: 0.2px; }
 .key-label .i-stem { font-size: inherit; }
 /* 送贺卡闯关内的指法键盘 */
 .cg-kbd { margin: 16px auto 0; max-width: 660px; overflow-x: auto; }
