@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>键语星球 · 小学生打字练习（纯前端试用版）</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%234A90E2'/></svg>">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar" style="display:none">
+      <div class="left">
+        <button class="icon-btn" id="btnBack" title="返回 (Esc)">‹</button>
+      </div>
+      <div class="title" id="topTitle">键语星球</div>
+      <div class="right">
+        <div class="coins-pill" id="coinsPill" title="星币">🪙 <span id="coinsVal">0</span></div>
+        <button class="icon-btn" id="btnTheme" title="主题">🌗</button>
+      </div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+
+  <!-- 卡通助手 -->
+  <div class="assistant" id="assistant" style="display:none" title="键键">🤖</div>
+  <div class="speech" id="speech" style="display:none"></div>
+
+  <!-- 通用模态框 -->
+  <div class="overlay" id="modal"><div class="modal" id="modalBody"></div></div>
+
+  <!-- 暂停遮罩 -->
+  <div class="blur-lock" id="pauseLock">
+    <div style="text-align:center">
+      <div style="font-size:60px">⏸️</div>
+      <h2 style="margin:10px 0">已暂停</h2>
+      <button class="btn btn-primary btn-lg" id="btnResume">继续练习 (空格)</button>
+    </div>
+  </div>
+
+  <!-- 护眼休息 -->
+  <div class="blur-lock" id="eyeRest">
+    <div class="eye-rest">
+      <div class="eye">👀</div>
+      <h2>护眼时间到啦～</h2>
+      <p style="color:var(--text-2)">看看远处，休息 1 分钟，保护小眼睛 🌿</p>
+      <div class="eye-timer" id="eyeTimer">60</div>
+    </div>
+  </div>
+
+  <!-- 成就庆祝 -->
+  <div class="ach-pop" id="achPop">
+    <div class="box">
+      <div class="ico" id="achIco">🏆</div>
+      <h2>解锁新成就！</h2>
+      <div class="nm" id="achNm">成就名称</div>
+      <p id="achDs" style="color:#fff;opacity:.85"></p>
+      <button class="btn btn-primary" id="achOk" style="margin-top:14px">太棒了</button>
+    </div>
+  </div>
+
+  <!-- 时长锁定 -->
+  <div class="lock-screen" id="lockScreen">
+    <div style="font-size:64px">🔒</div>
+    <h2>今天练习时间到啦</h2>
+    <p style="color:var(--text-2);max-width:360px">爸爸妈妈设置了每日练习上限，明天再继续吧！<br>记得找爸爸妈妈可以调整哦～</p>
+    <button class="btn btn-ghost" id="lockBack">返回首页</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 自包含资源（已从后端版复制，pure/ 可独立部署到任意静态托管） -->
+  <script src="audio.js"></script>
+  <script src="keyboard.js"></script>
+  <script src="engine.js"></script>
+  <script src="games.js"></script>
+  <!-- 纯前端数据层（替代后端 Flask+SQLite） -->
+  <script src="content.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
