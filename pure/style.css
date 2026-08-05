@@ -239,6 +239,7 @@ body {
 .typing-area .ch.err { color: var(--error); background: rgba(255,59,48,0.12); }
 .typing-area .ch.auto { opacity: 0.45; }
 .typing-area .ch.future { opacity: 0.28; filter: grayscale(0.35); } /* 本关暂不需要的字母 */
+.b-hz { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 12px; letter-spacing: 3px; }
 @keyframes caret { 50% { opacity: 0; } }
 @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);} }
 .shake { animation: shake .2s; }
@@ -316,7 +317,9 @@ body {
 .run-stage { height: 100%; position: relative; background: linear-gradient(180deg, #1a2a6c, #4A90E2); overflow: hidden; border-radius: var(--radius-card); }
 .runner { position: absolute; bottom: 30px; left: 40px; font-size: 44px; transition: left .2s linear, bottom .3s; }
 .obstacle { position: absolute; bottom: 30px; font-size: 40px; }
-.run-word { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #fff; font-family: "SF Mono", monospace; letter-spacing: 2px; }
+.run-word { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); text-align: center; }
+.run-hz { font-size: 26px; font-weight: 700; color: #FFE066; text-shadow: 0 2px 6px rgba(0,0,0,.45); margin-bottom: 4px; letter-spacing: 2px; }
+.run-py { font-size: 30px; color: #fff; font-family: "SF Mono", monospace; letter-spacing: 2px; }
 
 /* ===== 弹窗 / 遮罩 ===== */
 .overlay {

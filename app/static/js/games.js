@@ -162,7 +162,21 @@ const Games = (() => {
   }
 
   // ---------- 打字跑酷 ----------
-  const RUN_WORDS = ["cat","dog","sun","run","red","box","pen","cup","star","moon","tree","leaf","ball","cake","fish","bird","frog","duck","blue","green","jump","play","time","book","milk","lion","bear","wolf","king","rose"];
+  // 打字跑酷词库（中文拼音，逐字母敲拼音，汉字作对照提示），适合小学生
+  const RUN_WORDS = [
+    { hz: "爸爸", py: "baba" }, { hz: "妈妈", py: "mama" },
+    { hz: "哥哥", py: "gege" }, { hz: "弟弟", py: "didi" },
+    { hz: "姐姐", py: "jiejie" }, { hz: "妹妹", py: "meimei" },
+    { hz: "小猫", py: "xiaomao" }, { hz: "小狗", py: "xiaogou" },
+    { hz: "小鱼", py: "xiaoyu" }, { hz: "太阳", py: "taiyang" },
+    { hz: "月亮", py: "yueliang" }, { hz: "星星", py: "xingxing" },
+    { hz: "苹果", py: "pingguo" }, { hz: "西瓜", py: "xigua" },
+    { hz: "学校", py: "xuexiao" }, { hz: "老师", py: "laoshi" },
+    { hz: "朋友", py: "pengyou" }, { hz: "火车", py: "huoche" },
+    { hz: "飞机", py: "feiji" }, { hz: "兔子", py: "tuzi" },
+    { hz: "红花", py: "honghua" }, { hz: "白云", py: "baiyun" },
+    { hz: "彩虹", py: "caihong" }, { hz: "春风", py: "chunfeng" },
+  ];
   function typingRun(container, difficulty, opts) {
     let durationSec = 180, timeLeft = 180, elapsed = 0;
     const sc = scaffold(container, "打字跑酷", {
@@ -171,17 +185,17 @@ const Games = (() => {
     opts._cleanup = () => { cancelAnimationFrame(raf); document.removeEventListener("keydown", keyHandler); };
     sc.stage.className = "run-stage";
     let distance = 0, score = 0, speed = 100; // speed px/s baseline
-    let word = "", typed = 0, raf = null, lastT = performance.now();
+    let word = "", wordHz = "", typed = 0, raf = null, lastT = performance.now();
     sc.setTime(timeLeft);
     const wordEl = document.createElement("div"); wordEl.className = "run-word"; sc.stage.appendChild(wordEl);
     const runner = document.createElement("div"); runner.className = "runner"; runner.textContent = "🏃"; sc.stage.appendChild(runner);
     function nextWord() {
-      word = RUN_WORDS[Math.floor(Math.random() * RUN_WORDS.length)];
-      typed = 0; renderWord();
+      const w = RUN_WORDS[Math.floor(Math.random() * RUN_WORDS.length)];
+      word = w.py; wordHz = w.hz; typed = 0; renderWord();
     }
     function renderWord() {
-      wordEl.innerHTML = Array.from(word).map((c, i) =>
-        `<span style="color:${i < typed ? 'var(--c-green)' : 'rgba(255,255,255,.85)'}">${c}</span>`).join("");
+      wordEl.innerHTML = `<div class="run-hz">${wordHz}</div><div class="run-py">${Array.from(word).map((c, i) =>
+        `<span style="color:${i < typed ? 'var(--c-green)' : 'rgba(255,255,255,.85)'}">${c}</span>`).join("")}</div>`;
     }
     nextWord();
     function loop(now) {
@@ -302,17 +316,20 @@ const Games = (() => {
 
   // ---------- 本地双人对战（轮换制，3局2胜）----------
   function battle(container, difficulty, opts) {
-    const texts = [
-      "the cat sat on the red mat",
-      "we go to school every day",
-      "a small dog runs in the park",
-      "my friend has a blue book",
+    // 双人对战词库（中文拼音短句，汉字作对照），适合小学生
+    const BATTLE_ROUNDS = [
+      { hz: "我爱妈妈", py: "wo ai ma ma" },
+      { hz: "我们上学去", py: "wo men shang xue qu" },
+      { hz: "春天来了", py: "chun tian lai le" },
+      { hz: "小鸟在天上飞", py: "xiao niao zai tian shang fei" },
+      { hz: "月亮像小船", py: "yue liang xiang xiao chuan" },
+      { hz: "星星眨眼睛", py: "xing xing zha yan jing" },
     ];
     let round = 1, p1Wins = 0, p2Wins = 0;
     let activeKey = null;
     const cleanup = () => { if (activeKey) { document.removeEventListener("keydown", activeKey); activeKey = null; } };
     opts._cleanup = cleanup;
-    function roundText() { return texts[(round - 1) % texts.length]; }
+    function roundText() { return BATTLE_ROUNDS[(round - 1) % BATTLE_ROUNDS.length]; }
 
     function playTurn(player, done) {
       container.innerHTML = `
@@ -326,9 +343,10 @@ const Games = (() => {
       const area = container.querySelector("#bArea");
       const tEl = container.querySelector("#bTime");
       const startBtn = container.querySelector("#bStart");
-      const text = roundText();
+      const rd = roundText();
+      const text = rd.py;
       const chars = Array.from(text);
-      area.innerHTML = chars.map(c => `<span class="ch">${c === " " ? " " : c}</span>`).join("");
+      area.innerHTML = `<div class="b-hz">${rd.hz}</div>` + chars.map(c => `<span class="ch">${c === " " ? " " : c}</span>`).join("");
       const spans = area.querySelectorAll(".ch");
       let idx = 0, errs = 0, started = false, t0 = 0, raf = null;
       function cursor() { spans.forEach(s => s.classList.remove("cur")); if (idx < spans.length) spans[idx].classList.add("cur"); }

@@ -18,10 +18,14 @@ const App = (() => {
     "错了没关系，再试一次就好！",
   ];
 
-  // ---------- API（纯前端：转发到本地 Store，无后端） ----------
+  // ---------- API ----------
   async function api(method, url, body) {
-    const res = await Store.call(method, url, body);
-    return { ok: res.ok, status: res.ok ? 200 : 400, data: res.data || {} };
+    const opt = { method, headers: {} };
+    if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+    const r = await fetch(url, opt);
+    let data = {};
+    try { data = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, data };
   }
 
   // ---------- 通用 UI ----------
@@ -382,8 +386,9 @@ const App = (() => {
           <div class="hud-chip">⚡ <b id="pHudWpm">0</b> WPM</div>
           <div class="hud-chip">🎯 连击 <b id="pHudCombo">0</b></div>
         </div>
+        <div class="word-cards" id="wordCards"></div>
         <div class="typing-area" id="typeArea" style="font-size:${state.settings && state.settings.font_scale ? 28 * state.settings.font_scale : 30}px"></div>
-        <div style="margin-top:12px;color:var(--text-2);font-size:13px">提示：按对应手指敲击；错误不会扣分，重试即可。空格=L4/L5需输入，其余情况暂停。</div>
+        <div style="margin-top:12px;color:var(--text-2);font-size:13px">提示：看着上方汉字，按拼音字母敲出对应键；错误不会扣分，重试即可。</div>
       </div>
       <div class="play-side">
         <h3 style="margin-top:0">指法键盘</h3>
@@ -392,6 +397,11 @@ const App = (() => {
       </div></div>`;
     const area = $("#typeArea");
     const kbd = $("#kbdBox");
+    // 汉字词卡对照（拼音 + 汉字），帮助孩子边打边认
+    const cardBox = $("#wordCards");
+    if (lv.cards && lv.cards.length) {
+      cardBox.innerHTML = lv.cards.map(c => `<span class="word-card"><b>${c.hz}</b><i>${c.tone}</i></span>`).join("");
+    }
     let elapsed = 0, combo = 0, maxCombo = 0, correct = 0, errors = 0;
     const tTime = $("#pHudTime"), tWpm = $("#pHudWpm"), tCombo = $("#pHudCombo");
     engine = Engine.start({
