@@ -318,12 +318,12 @@ const Games = (() => {
   function battle(container, difficulty, opts) {
     // 双人对战词库（中文拼音短句，汉字作对照），适合小学生
     const BATTLE_ROUNDS = [
-      { hz: "我爱妈妈", py: "wo ai ma ma" },
-      { hz: "我们上学去", py: "wo men shang xue qu" },
-      { hz: "春天来了", py: "chun tian lai le" },
-      { hz: "小鸟在天上飞", py: "xiao niao zai tian shang fei" },
-      { hz: "月亮像小船", py: "yue liang xiang xiao chuan" },
-      { hz: "星星眨眼睛", py: "xing xing zha yan jing" },
+      { hz: "我爱妈妈", py: "wo ai ma ma", tone: "wǒ ài mā ma" },
+      { hz: "我们上学去", py: "wo men shang xue qu", tone: "wǒ men shàng xué qù" },
+      { hz: "春天来了", py: "chun tian lai le", tone: "chūn tiān lái le" },
+      { hz: "小鸟在天上飞", py: "xiao niao zai tian shang fei", tone: "xiǎo niǎo zài tiān shàng fēi" },
+      { hz: "月亮像小船", py: "yue liang xiang xiao chuan", tone: "yuè liang xiàng xiǎo chuán" },
+      { hz: "星星眨眼睛", py: "xing xing zha yan jing", tone: "xīng xing zhǎ yǎn jing" },
     ];
     let round = 1, p1Wins = 0, p2Wins = 0;
     let activeKey = null;
@@ -346,7 +346,7 @@ const Games = (() => {
       const rd = roundText();
       const text = rd.py;
       const chars = Array.from(text);
-      area.innerHTML = `<div class="b-hz">${rd.hz}</div>` + chars.map(c => `<span class="ch">${c === " " ? " " : c}</span>`).join("");
+      area.innerHTML = `<div class="b-hz">${rd.hz}</div><div class="b-py">${rd.tone}</div>` + chars.map(c => `<span class="ch">${c === " " ? " " : c}</span>`).join("");
       const spans = area.querySelectorAll(".ch");
       let idx = 0, errs = 0, started = false, t0 = 0, raf = null;
       function cursor() { spans.forEach(s => s.classList.remove("cur")); if (idx < spans.length) spans[idx].classList.add("cur"); }

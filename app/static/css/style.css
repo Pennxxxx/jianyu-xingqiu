@@ -240,6 +240,21 @@ body {
 .typing-area .ch.auto { opacity: 0.45; }
 .typing-area .ch.future { opacity: 0.28; filter: grayscale(0.35); } /* 本关暂不需要的字母 */
 .b-hz { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 12px; letter-spacing: 3px; }
+.b-py { font-size: 15px; font-weight: 600; color: var(--c-primary); letter-spacing: 1px; margin-bottom: 12px; }
+
+/* ===== 冒险闯关 · 汉字词卡对照 ===== */
+/* 每张词卡：汉字在上(大号)、带调拼音在下(小号主色)，卡片间留间距，避免汉字拼音杂糅 */
+.word-cards { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: flex-start; margin: 14px 0; }
+.word-card {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 8px 16px; min-width: 66px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-card, 16px);
+  backdrop-filter: blur(8px);
+}
+.word-card b { font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--text); }
+.word-card i { font-size: 13px; font-style: normal; font-weight: 600; letter-spacing: .5px; color: var(--c-primary); }
 @keyframes caret { 50% { opacity: 0; } }
 @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);} }
 .shake { animation: shake .2s; }
