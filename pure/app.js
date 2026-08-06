@@ -18,14 +18,13 @@ const App = (() => {
     "错了没关系，再试一次就好！",
   ];
 
-  // ---------- API ----------
+  // ---------- API（纯前端版：本地 Store 分发，不走网络）----------
   async function api(method, url, body) {
-    const opt = { method, headers: {} };
-    if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
-    const r = await fetch(url, opt);
-    let data = {};
-    try { data = await r.json(); } catch (e) {}
-    return { ok: r.ok, status: r.status, data };
+    const res = await Store.call(method, url, body);
+    // Store.call 返回 {ok, data: handlerResult}；把 handler 自身的 ok 提升到顶层，
+    // 使下方 if(r.ok) / r.data.user / r.data.msg 语义与后端 fetch 完全一致
+    const handlerOk = res.ok && res.data && res.data.ok !== false;
+    return { ok: !!handlerOk, status: 200, data: res.data || {} };
   }
 
   // ---------- 通用 UI ----------
