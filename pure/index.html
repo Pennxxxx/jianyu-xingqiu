@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>键语星球 · 小学生打字练习（纯前端试用版）</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20260806">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%234A90E2'/></svg>">
 </head>
 <body>
@@ -69,14 +69,14 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- 自包含资源（已从后端版复制，pure/ 可独立部署到任意静态托管） -->
-  <script src="audio.js"></script>
-  <script src="keyboard.js"></script>
-  <script src="engine.js"></script>
-  <script src="games.js"></script>
+  <!-- 自包含资源（已从后端版复制，pure/ 可独立部署到任意静态托管）。?v 为缓存破坏戳：改版本号可强制浏览器拉取最新 JS，避免「旧 JS 导致新按钮失效」 -->
+  <script src="audio.js?v=20260806"></script>
+  <script src="keyboard.js?v=20260806"></script>
+  <script src="engine.js?v=20260806"></script>
+  <script src="games.js?v=20260806"></script>
   <!-- 纯前端数据层（替代后端 Flask+SQLite） -->
-  <script src="content.js"></script>
-  <script src="store.js"></script>
-  <script src="app.js"></script>
+  <script src="content.js?v=20260806"></script>
+  <script src="store.js?v=20260806"></script>
+  <script src="app.js?v=20260806"></script>
 </body>
 </html>

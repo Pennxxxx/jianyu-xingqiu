@@ -94,11 +94,14 @@ const Keyboard = (() => {
     const el = elMap[norm(char)];
     if (el) el.classList.toggle("active", !!on);
   }
+  let currentHint = null;
   function hint(chars) {
-    clearHint();
+    currentHint = chars || null;
+    Object.values(elMap).forEach(el => el.classList.remove("hint"));
     (chars || []).forEach(c => { const el = elMap[norm(c)]; if (el) el.classList.add("hint"); });
   }
   function clearHint() {
+    currentHint = null;
     Object.values(elMap).forEach(el => el.classList.remove("hint"));
   }
   function fingerOf(char) {
@@ -116,6 +119,8 @@ const Keyboard = (() => {
     caps = !!v;
     // 重渲染所有已显示的键盘，使大小写立即生效
     containers.slice().forEach(c => render(c));
+    // 重渲染会清空 hint 高亮，这里恢复「下一个要敲的键」提示
+    if (currentHint) hint(currentHint);
   }
   function toggleCaps() { setCaps(!caps); }
   function isCaps() { return caps; }
