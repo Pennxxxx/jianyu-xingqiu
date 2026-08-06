@@ -391,7 +391,9 @@ const App = (() => {
         <div style="margin-top:12px;color:var(--text-2);font-size:13px">提示：看着上方汉字，按拼音字母敲出对应键；错误不会扣分，重试即可。</div>
       </div>
       <div class="play-side">
-        <h3 style="margin-top:0">指法键盘</h3>
+        <div class="kbd-head"><h3 style="margin-top:0">指法键盘</h3>
+          <button type="button" class="caps-btn" onclick="Keyboard.toggleCaps();document.querySelectorAll('.caps-btn').forEach(b=>b.classList.toggle('active',Keyboard.isCaps()))">A a 大写</button>
+        </div>
         <div id="kbdBox"></div>
         <div class="finger-legend">${Keyboard.legend()}</div>
       </div></div>`;

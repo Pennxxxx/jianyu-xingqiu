@@ -33,6 +33,8 @@ const Keyboard = (() => {
 
   let elMap = {};      // normalized char -> element
   let root = null;
+  let caps = false;    // 大写显示开关（仅影响键帽视觉，不改变打字比对）
+  let containers = []; // 已渲染键盘的容器，用于大写切换时统一重渲染
 
   function norm(c) {
     if (c === " ") return " ";
@@ -41,6 +43,7 @@ const Keyboard = (() => {
 
   function render(container) {
     container.innerHTML = "";
+    if (!containers.includes(container)) containers.push(container);
     const wrap = document.createElement("div");
     wrap.className = "kbd";
     elMap = {};
@@ -64,10 +67,16 @@ const Keyboard = (() => {
         if (n === "i") {
           // 用点-less 的「ı」作竖 + 自定义清晰大圆点，便于与小写 l 区分
           lab.className = "key-label key-i";
-          lab.innerHTML = '<span class="i-dot"></span><span class="i-stem">ı</span>';
+          if (caps) {
+            lab.innerHTML = '<span class="i-stem">I</span>'; // 大写：无点 I
+          } else {
+            lab.innerHTML = '<span class="i-dot"></span><span class="i-stem">ı</span>';
+          }
         } else {
           lab.className = "key-label";
-          lab.textContent = k.label !== undefined ? k.label : k.c;
+          let disp = (k.label !== undefined ? k.label : k.c);
+          if (caps && k.c && /^[a-z]$/.test(k.c)) disp = k.c.toUpperCase();
+          lab.textContent = disp;
           if (k.c === " ") lab.textContent = "空格";
         }
         el.appendChild(lab);
@@ -103,5 +112,12 @@ const Keyboard = (() => {
     ];
     return items.map(([f, n]) => `<span><i style="background:${COLOR[f]}"></i>${n}</span>`).join("");
   }
-  return { render, highlight, hint, clearHint, fingerOf, legend, map };
+  function setCaps(v) {
+    caps = !!v;
+    // 重渲染所有已显示的键盘，使大小写立即生效
+    containers.slice().forEach(c => render(c));
+  }
+  function toggleCaps() { setCaps(!caps); }
+  function isCaps() { return caps; }
+  return { render, highlight, hint, clearHint, fingerOf, legend, map, setCaps, toggleCaps, isCaps };
 })();

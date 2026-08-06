@@ -523,6 +523,7 @@ const Games = (() => {
             <div class="cg-hint">提示：按顺序敲拼音字母；本关只需前 ${req} 个，灰色字暂不需要</div>
           </div>
           <div class="cg-side">
+            <button type="button" class="caps-btn" onclick="Keyboard.toggleCaps();document.querySelectorAll('.caps-btn').forEach(b=>b.classList.toggle('active',Keyboard.isCaps()))">A a 大写</button>
             <div class="cg-kbd" id="cgKbd"></div>
             <div class="finger-legend">${Keyboard.legend()}</div>
           </div>
